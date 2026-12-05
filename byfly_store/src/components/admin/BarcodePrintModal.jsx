@@ -41,8 +41,9 @@ const BarcodePrintModal = ({ product, onClose }) => {
             <div className="grid grid-cols-2 gap-3">
               <label className={labelClass}><span>Copies</span><input type="number" min="1" max="500" step="1" value={settings.copies} onChange={(e) => setSetting('copies', e.target.value)} className={fieldClass} /></label>
               <label className={labelClass}><span>Width (mm)</span><input type="number" min="20" max="200" step="1" value={settings.labelWidth} onChange={(e) => setSetting('labelWidth', e.target.value)} className={fieldClass} /></label>
-              <label className={labelClass}><span>Height (px)</span><input type="number" min="20" max="200" step="1" value={settings.barcodeHeight} onChange={(e) => setSetting('barcodeHeight', e.target.value)} className={fieldClass} /></label>
-              <label className={labelClass}><span>Selling price (₹)</span><input type="text" value={labelPrice} onChange={(e) => setLabelPrice(e.target.value)} placeholder="Custom text" className={fieldClass} /></label>
+              <label className={labelClass}><span>Label height (mm)</span><input type="number" min="10" max="200" step="1" value={settings.labelHeight} onChange={(e) => setSetting('labelHeight', e.target.value)} className={fieldClass} /></label>
+              <label className={labelClass}><span>Barcode height (px)</span><input type="number" min="20" max="200" step="1" value={settings.barcodeHeight} onChange={(e) => setSetting('barcodeHeight', e.target.value)} className={fieldClass} /></label>
+              <label className={`${labelClass} col-span-2`}><span>Selling price (₹)</span><input type="text" value={labelPrice} onChange={(e) => setLabelPrice(e.target.value)} placeholder="Custom text" className={fieldClass} /></label>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Show on label</p>

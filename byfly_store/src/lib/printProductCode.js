@@ -8,8 +8,9 @@ export const LABEL_SETTINGS_KEY = 'byfly:barcode-label-settings-v4'
 
 export const DEFAULT_LABEL_SETTINGS = {
   copies: 1,
-  labelWidth: 58,
-  barcodeHeight: 60,
+  labelWidth: 50,
+  labelHeight: 25,
+  barcodeHeight: 40,
   showName: true,
   showCode: true,
   showCost: false,
@@ -68,18 +69,24 @@ export const buildBarcodeSvg = (code, settings = DEFAULT_LABEL_SETTINGS) => {
 
 export const labelCss = (settings) => {
   const width = Math.max(20, Number(settings.labelWidth) || DEFAULT_LABEL_SETTINGS.labelWidth)
+  const height = Math.max(10, Number(settings.labelHeight) || DEFAULT_LABEL_SETTINGS.labelHeight)
+  const barcodeHeight = Math.max(20, Number(settings.barcodeHeight) || DEFAULT_LABEL_SETTINGS.barcodeHeight)
   return `
-    .bfl-labels{display:flex;flex-wrap:wrap;gap:6mm}
-    .bfl-label{width:${width}mm;padding:3mm;border:1px dashed #cbd5e1;border-radius:8px;text-align:center;page-break-inside:avoid;break-inside:avoid;background:#fff}
-    .bfl-name{font-size:11px;font-weight:600;line-height:1.2;margin-bottom:2mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .bfl-code{font-family:monospace;font-size:14px;font-weight:700;letter-spacing:1px;word-break:break-all;margin-bottom:2mm}
-    .bfl-barcode{display:flex;justify-content:center}
-    .bfl-barcode svg{max-width:100%;height:auto}
-    .bfl-prices{margin-top:2mm;display:flex;align-items:baseline;justify-content:space-between;gap:2mm}
+    .bfl-labels{display:flex;flex-wrap:wrap;gap:2mm;align-items:flex-start}
+    .bfl-label{width:${width}mm;height:${height}mm;padding:1.5mm 2mm;border:1px dashed #cbd5e1;border-radius:4px;text-align:center;page-break-inside:avoid;break-inside:avoid;overflow:hidden;background:#fff;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+    .bfl-name{font-size:8px;font-weight:600;line-height:1.1;margin-bottom:0.8mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .bfl-code{font-family:monospace;font-size:9px;font-weight:700;letter-spacing:0.5px;line-height:1.1;word-break:break-all;margin-bottom:0.8mm}
+    .bfl-barcode{display:flex;justify-content:center;align-items:center;flex:1 1 auto;min-height:0;overflow:hidden}
+    .bfl-barcode svg{max-width:100%;max-height:${Math.max(8, Math.round(barcodeHeight * 0.35))}mm;height:auto;width:auto;display:block}
+    .bfl-prices{margin-top:0.8mm;display:flex;align-items:baseline;justify-content:space-between;gap:1mm;line-height:1.1}
     .bfl-prices-single{justify-content:center}
-    .bfl-cost{font-family:monospace;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:lowercase;color:#64748b}
-    .bfl-selling{font-size:13px;font-weight:700;color:#111827}
-    @media print{.bfl-label{border:0}.bfl-labels{gap:4mm}}
+    .bfl-cost{font-family:monospace;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:lowercase;color:#64748b}
+    .bfl-selling{font-size:9px;font-weight:700;color:#111827}
+    @media print{
+      .bfl-labels{gap:0}
+      .bfl-label{border:0;border-radius:0;margin:0;page-break-after:always;break-after:page}
+      .bfl-label:last-child{page-break-after:auto;break-after:auto}
+    }
   `
 }
 
@@ -117,12 +124,15 @@ export const printProductCode = (code, productName = 'Product', cost = null, sel
   }
 
   const labelHtml = buildLabelBody({ code: trimmedCode, name: productName, cost, sellingPrice, settings, barcodeSvg })
+  const width = Math.max(20, Number(settings.labelWidth) || DEFAULT_LABEL_SETTINGS.labelWidth)
+  const height = Math.max(10, Number(settings.labelHeight) || DEFAULT_LABEL_SETTINGS.labelHeight)
   printWindow.document.write(`<!doctype html><html><head><title>Print barcode ${escapeHtml(trimmedCode)}</title><style>
     *{box-sizing:border-box}
-    body{margin:0;padding:8mm;font-family:Arial,sans-serif;color:#111827;background:#fff}
+    html,body{margin:0;padding:0;font-family:Arial,sans-serif;color:#111827;background:#fff}
+    body{padding:0}
     ${labelCss(settings)}
-    @page{margin:6mm}
-    @media print{body{padding:0}}
+    @page{size:${width}mm ${height}mm;margin:0}
+    @media print{html,body{width:${width}mm;height:${height}mm}}
   </style></head><body><div class="bfl-labels">${labelHtml.repeat(copies)}</div><script>window.onload=function(){window.print();window.onafterprint=function(){window.close()}}</script></body></html>`)
   printWindow.document.close()
 }
