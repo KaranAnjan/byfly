@@ -10,7 +10,7 @@ export const DEFAULT_LABEL_SETTINGS = {
   copies: 1,
   labelWidth: 50,
   labelHeight: 25,
-  barcodeHeight: 40,
+  barcodeHeight: 45,
   showName: true,
   showCode: true,
   showCost: false,
@@ -73,12 +73,12 @@ export const labelCss = (settings) => {
   const barcodeHeight = Math.max(20, Number(settings.barcodeHeight) || DEFAULT_LABEL_SETTINGS.barcodeHeight)
   return `
     .bfl-labels{display:flex;flex-wrap:wrap;gap:2mm;align-items:flex-start}
-    .bfl-label{width:${width}mm;height:${height}mm;padding:1.5mm 2mm;border:1px dashed #cbd5e1;border-radius:4px;text-align:center;page-break-inside:avoid;break-inside:avoid;overflow:hidden;background:#fff;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
-    .bfl-name{font-size:8px;font-weight:600;line-height:1.1;margin-bottom:0.8mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .bfl-code{font-family:monospace;font-size:9px;font-weight:700;letter-spacing:0.5px;line-height:1.1;word-break:break-all;margin-bottom:0.8mm}
-    .bfl-barcode{display:flex;justify-content:center;align-items:center;flex:1 1 auto;min-height:0;overflow:hidden}
-    .bfl-barcode svg{max-width:100%;max-height:${Math.max(8, Math.round(barcodeHeight * 0.35))}mm;height:auto;width:auto;display:block}
-    .bfl-prices{margin-top:0.8mm;display:flex;align-items:baseline;justify-content:space-between;gap:1mm;line-height:1.1}
+    .bfl-label{width:${width}mm;height:${height}mm;padding:1mm 1.5mm;border:1px dashed #cbd5e1;border-radius:4px;text-align:center;page-break-inside:avoid;break-inside:avoid;overflow:hidden;background:#fff;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+    .bfl-name{font-size:8px;font-weight:600;line-height:1.05;margin-bottom:0.3mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .bfl-code{font-family:monospace;font-size:9px;font-weight:700;letter-spacing:0.5px;line-height:1.05;word-break:break-all;margin-bottom:0.2mm}
+    .bfl-barcode{display:flex;justify-content:center;align-items:center;flex:1 1 auto;min-height:0;overflow:hidden;margin:0.2mm 0}
+    .bfl-barcode svg{max-width:100%;max-height:${Math.max(10, Math.round(barcodeHeight * 0.38))}mm;height:auto;width:auto;display:block}
+    .bfl-prices{margin-top:0.2mm;display:flex;align-items:baseline;justify-content:space-between;gap:1mm;line-height:1.05}
     .bfl-prices-single{justify-content:center}
     .bfl-cost{font-family:monospace;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:lowercase;color:#64748b}
     .bfl-selling{font-size:9px;font-weight:700;color:#111827}
