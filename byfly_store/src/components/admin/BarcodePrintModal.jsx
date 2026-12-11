@@ -18,7 +18,7 @@ const BarcodePrintModal = ({ product, onClose }) => {
   })
 
   const handlePrint = () => {
-    printProductCode(product.product_code, product.product_name, product.cost, labelPrice, settings)
+    printProductCode(product.product_code, product.product_name, product.cost, product.retail_mrp ?? product.mrp, labelPrice, settings)
   }
 
   return createPortal(
@@ -36,7 +36,7 @@ const BarcodePrintModal = ({ product, onClose }) => {
         </div>
 
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
-          <BarcodeLabelPreview code={product.product_code} name={product.product_name} cost={product.cost} sellingPrice={labelPrice} settings={settings} />
+          <BarcodeLabelPreview code={product.product_code} name={product.product_name} cost={product.cost} mrp={product.retail_mrp ?? product.mrp} sellingPrice={labelPrice} settings={settings} />
           <div className="flex flex-col gap-4">
             <div className="grid grid-cols-2 gap-3">
               <label className={labelClass}><span>Copies</span><input type="number" min="1" max="500" step="1" value={settings.copies} onChange={(e) => setSetting('copies', e.target.value)} className={fieldClass} /></label>
@@ -51,6 +51,7 @@ const BarcodePrintModal = ({ product, onClose }) => {
                 <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={settings.showName} onChange={(e) => setSetting('showName', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />Product name</label>
                 <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={settings.showCode} onChange={(e) => setSetting('showCode', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />Product code</label>
                 <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={settings.showCost} onChange={(e) => setSetting('showCost', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />Cost (coded)</label>
+                <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={settings.showMrp} onChange={(e) => setSetting('showMrp', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />MRP (₹)</label>
                 <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={settings.showSellingPrice} onChange={(e) => setSetting('showSellingPrice', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />Selling price (₹)</label>
               </div>
             </div>

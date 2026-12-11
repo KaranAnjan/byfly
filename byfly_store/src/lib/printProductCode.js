@@ -14,6 +14,7 @@ export const DEFAULT_LABEL_SETTINGS = {
   showName: true,
   showCode: true,
   showCost: false,
+  showMrp: false,
   showSellingPrice: false,
 }
 
@@ -73,12 +74,12 @@ export const labelCss = (settings) => {
   const barcodeHeight = Math.max(20, Number(settings.barcodeHeight) || DEFAULT_LABEL_SETTINGS.barcodeHeight)
   return `
     .bfl-labels{display:flex;flex-wrap:wrap;gap:2mm;align-items:flex-start}
-    .bfl-label{width:${width}mm;height:${height}mm;padding:1mm 1.5mm;border:1px dashed #cbd5e1;border-radius:4px;text-align:center;page-break-inside:avoid;break-inside:avoid;overflow:hidden;background:#fff;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
-    .bfl-name{font-size:8px;font-weight:600;line-height:1.05;margin-bottom:0.3mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .bfl-code{font-family:monospace;font-size:9px;font-weight:700;letter-spacing:0.5px;line-height:1.05;word-break:break-all;margin-bottom:0.2mm}
-    .bfl-barcode{display:flex;justify-content:center;align-items:center;flex:1 1 auto;min-height:0;overflow:hidden;margin:0.2mm 0}
+    .bfl-label{width:${width}mm;height:${height}mm;padding:0.5mm 1mm;border:1px dashed #cbd5e1;border-radius:4px;text-align:center;page-break-inside:avoid;break-inside:avoid;overflow:hidden;background:#fff;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+    .bfl-name{font-size:8px;font-weight:600;line-height:1;margin-bottom:0.1mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .bfl-code{font-family:monospace;font-size:9px;font-weight:700;letter-spacing:0.5px;line-height:1;word-break:break-all;margin-bottom:0.1mm}
+    .bfl-barcode{display:flex;justify-content:center;align-items:center;flex:1 1 auto;min-height:0;overflow:hidden;margin:0.1mm 0}
     .bfl-barcode svg{max-width:100%;max-height:${Math.max(10, Math.round(barcodeHeight * 0.38))}mm;height:auto;width:auto;display:block}
-    .bfl-prices{margin-top:0.2mm;display:flex;align-items:baseline;justify-content:space-between;gap:1mm;line-height:1.05}
+    .bfl-prices{margin-top:0.1mm;display:flex;align-items:baseline;justify-content:space-between;gap:1mm;line-height:1.05}
     .bfl-prices-single{justify-content:center}
     .bfl-cost{font-family:monospace;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:lowercase;color:#64748b}
     .bfl-selling{font-size:9px;font-weight:700;color:#111827}
@@ -90,17 +91,19 @@ export const labelCss = (settings) => {
   `
 }
 
-export const buildLabelBody = ({ code, name, cost, sellingPrice, settings, barcodeSvg }) => {
+export const buildLabelBody = ({ code, name, cost, mrp, sellingPrice, settings, barcodeSvg }) => {
   const costText = settings.showCost ? encodeCost(cost) : ''
+  const mrpText = settings.showMrp ? formatMoney(mrp) : ''
   const sellingText = settings.showSellingPrice ? escapeHtml(String(sellingPrice ?? '').trim()) : ''
   const priceItems = []
   if (costText) priceItems.push(`<span class="bfl-cost">${costText}</span>`)
+  if (mrpText) priceItems.push(`<span class="bfl-selling">MRP ${escapeHtml(mrpText)}</span>`)
   if (sellingText) priceItems.push(`<span class="bfl-selling">${sellingText}</span>`)
   const prices = priceItems.length ? `<div class="bfl-prices${priceItems.length === 1 ? ' bfl-prices-single' : ''}">${priceItems.join('')}</div>` : ''
   return `<div class="bfl-label">${settings.showName ? `<div class="bfl-name">${escapeHtml(name || 'Product')}</div>` : ''}${settings.showCode ? `<div class="bfl-code">${escapeHtml(code)}</div>` : ''}<div class="bfl-barcode">${barcodeSvg}</div>${prices}</div>`
 }
 
-export const printProductCode = (code, productName = 'Product', cost = null, sellingPrice = null, settings = loadLabelSettings()) => {
+export const printProductCode = (code, productName = 'Product', cost = null, mrp = null, sellingPrice = null, settings = loadLabelSettings()) => {
   const trimmedCode = String(code ?? '').trim()
   if (!trimmedCode) {
     toast.error('Enter a product code before printing.')
@@ -123,7 +126,7 @@ export const printProductCode = (code, productName = 'Product', cost = null, sel
     return
   }
 
-  const labelHtml = buildLabelBody({ code: trimmedCode, name: productName, cost, sellingPrice, settings, barcodeSvg })
+  const labelHtml = buildLabelBody({ code: trimmedCode, name: productName, cost, mrp, sellingPrice, settings, barcodeSvg })
   const width = Math.max(20, Number(settings.labelWidth) || DEFAULT_LABEL_SETTINGS.labelWidth)
   const height = Math.max(10, Number(settings.labelHeight) || DEFAULT_LABEL_SETTINGS.labelHeight)
   printWindow.document.write(`<!doctype html><html><head><title>Print barcode ${escapeHtml(trimmedCode)}</title><style>

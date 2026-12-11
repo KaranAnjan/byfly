@@ -1,16 +1,16 @@
 import { useMemo } from 'react'
 import { buildBarcodeSvg, buildLabelBody, labelCss } from '../../lib/printProductCode'
 
-const BarcodeLabelPreview = ({ code, name, cost, sellingPrice, settings }) => {
+const BarcodeLabelPreview = ({ code, name, cost, mrp, sellingPrice, settings }) => {
   const html = useMemo(() => {
     const trimmedCode = String(code ?? '').trim()
     if (!trimmedCode) return ''
     try {
-      return buildLabelBody({ code: trimmedCode, name, cost, sellingPrice, settings, barcodeSvg: buildBarcodeSvg(trimmedCode, settings) })
+      return buildLabelBody({ code: trimmedCode, name, cost, mrp, sellingPrice, settings, barcodeSvg: buildBarcodeSvg(trimmedCode, settings) })
     } catch {
       return ''
     }
-  }, [code, name, cost, sellingPrice, settings])
+  }, [code, name, cost, mrp, sellingPrice, settings])
 
   return (
     <div className="rounded-xl bg-slate-50 p-4">

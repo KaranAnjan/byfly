@@ -289,7 +289,7 @@ const ProductForm = ({ product, existingProducts = [], onSave, onCancel }) => {
             </div>
           </div>
           <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
-            <BarcodeLabelPreview code={form.product_code} name={form.product_name.trim() || 'Product'} cost={form.cost} sellingPrice={labelPrice} settings={labelSettings} />
+            <BarcodeLabelPreview code={form.product_code} name={form.product_name.trim() || 'Product'} cost={form.cost} mrp={form.retail_mrp} sellingPrice={labelPrice} settings={labelSettings} />
             <div className="flex flex-col gap-4">
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 <label className={pricingLabelClass}><span>Copies</span><input type="number" min="1" max="500" step="1" value={labelSettings.copies} onChange={(e) => setLabelSetting('copies', e.target.value)} className={qtyFieldClass} /></label>
@@ -303,6 +303,7 @@ const ProductForm = ({ product, existingProducts = [], onSave, onCancel }) => {
                   <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={labelSettings.showName} onChange={(e) => setLabelSetting('showName', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />Product name</label>
                   <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={labelSettings.showCode} onChange={(e) => setLabelSetting('showCode', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />Product code</label>
                   <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={labelSettings.showCost} onChange={(e) => setLabelSetting('showCost', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />Cost (coded)</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={labelSettings.showMrp} onChange={(e) => setLabelSetting('showMrp', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />MRP (₹)</label>
                   <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={labelSettings.showSellingPrice} onChange={(e) => setLabelSetting('showSellingPrice', e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />Selling price (₹)</label>
                 </div>
               </div>
@@ -314,7 +315,7 @@ const ProductForm = ({ product, existingProducts = [], onSave, onCancel }) => {
 
         <div className="sticky bottom-0 z-10 -mx-6 -mb-6 mt-6 flex flex-wrap items-center gap-3 rounded-b-2xl border-t border-slate-100 bg-white/90 px-6 py-4 backdrop-blur">
           <button type="submit" disabled={loading} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-200 transition hover:from-emerald-700 hover:to-teal-700 disabled:cursor-not-allowed disabled:opacity-60"><Save className="h-4 w-4" />{loading ? 'Saving…' : 'Save product'}</button>
-          <button type="button" onClick={() => printProductCode(form.product_code.trim(), form.product_name.trim() || 'Product', form.cost, labelPrice, labelSettings)} disabled={!form.product_code.trim()} className="inline-flex items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-5 py-2.5 text-sm font-semibold text-violet-700 transition hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-50" title={form.product_code.trim() ? 'Print barcode for this product code' : 'Enter a product code to enable barcode printing'}><Printer className="h-4 w-4" />Print barcode</button>
+          <button type="button" onClick={() => printProductCode(form.product_code.trim(), form.product_name.trim() || 'Product', form.cost, form.retail_mrp, labelPrice, labelSettings)} disabled={!form.product_code.trim()} className="inline-flex items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-5 py-2.5 text-sm font-semibold text-violet-700 transition hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-50" title={form.product_code.trim() ? 'Print barcode for this product code' : 'Enter a product code to enable barcode printing'}><Printer className="h-4 w-4" />Print barcode</button>
           <button type="button" onClick={onCancel} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"><X className="h-4 w-4" />Cancel</button>
           <span className="ml-auto hidden text-xs text-slate-400 sm:block">Fields marked <span className="text-rose-500">*</span> are required</span>
         </div>
